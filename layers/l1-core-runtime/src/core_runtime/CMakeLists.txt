@@ -1,0 +1,7 @@
+add_library(core_runtime event_loop.cpp loop_thread.cpp buffer_pool.cpp)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  target_sources(core_runtime PRIVATE ipc_channel.cpp)
+endif()
+target_include_directories(core_runtime PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/../../include")
+target_compile_features(core_runtime PUBLIC cxx_std_20)
+target_link_libraries(core_runtime PRIVATE Threads::Threads rigtorp_spscqueue meili_boost_pool)

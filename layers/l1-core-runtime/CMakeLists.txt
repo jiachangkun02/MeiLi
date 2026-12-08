@@ -1,0 +1,17 @@
+add_subdirectory(src/core_runtime)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests/core_runtime)
+  add_subdirectory(tests/loop_thread)
+  add_subdirectory(tests/buffer_pool)
+  if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_subdirectory(tests/ipc)
+    add_executable(runtime_pipeline_test tests/integration/runtime_pipeline.cpp)
+    target_compile_definitions(runtime_pipeline_test PRIVATE MEILI_IPC_TEST_PEER="$<TARGET_FILE:ipc_test_peer>")
+    add_dependencies(runtime_pipeline_test ipc_test_peer)
+    target_link_libraries(runtime_pipeline_test PRIVATE core_runtime Threads::Threads GTest::gtest_main)
+    include(GoogleTest)
+    gtest_discover_tests(runtime_pipeline_test DISCOVERY_MODE PRE_TEST
+        EXTRA_ARGS --gtest_fail_if_no_test_selected PROPERTIES TIMEOUT 10)
+  endif()
+endif()

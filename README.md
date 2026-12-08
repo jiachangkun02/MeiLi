@@ -20,3 +20,7 @@ ctest --test-dir build --output-on-failure --no-tests=error
 ```
 
 单个进程间集成用例可用 `ctest --test-dir build -R '^runtime_pipeline\.' --output-on-failure --no-tests=error` 运行。它经工作线程向子进程发送租用缓冲中的数据，核对应答、退出状态与池槽归还。[接口规格和测试入口](layers/l1-core-runtime/AGENTS.md)
+
+## 许可证
+
+MeiLi 原创代码和文档采用 Elastic License 2.0，并附免费托管许可。企业可在内部使用。向第三方收费托管 MeiLi 并开放其相当一部分框架功能（包括通过 API 开放），须事先取得权利人的书面商业授权。完全免费的托管可按附加许可运行。第三方组件适用各自许可证。[许可全文](LICENSE) · [免费托管条款与商业授权](MEILI-LICENSING.md)
