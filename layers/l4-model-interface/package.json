@@ -1,0 +1,34 @@
+{
+  "name": "@meili/model-interface",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./vosk": "./src/vosk.ts",
+    "./chat-completions": "./src/chat_completions.ts",
+    "./openai-realtime": "./src/openai_realtime.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/vosk.test.ts tests/tts.test.ts tests/chat_completions.test.ts tests/realtime.test.ts",
+    "test:native": "node --test tests/native_asr.test.ts tests/native_tts.test.ts tests/native_realtime.test.ts tests/openai_realtime.test.ts tests/openai_realtime_turns.test.ts",
+    "test:openai-realtime": "node --test tests/openai_realtime_model.test.ts",
+    "test:openai-realtime-turns": "node --test tests/openai_realtime_turns_model.test.ts",
+    "test:model": "node --test tests/vosk_model.test.ts",
+    "test:hf": "node --test tests/hf_speech.test.ts",
+    "test:deepgram": "node --test tests/deepgram_llm_model.test.ts tests/deepgram_speech_model.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "8.18.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "eventsource-parser": "4.1.3",
+    "ws": "8.23.1"
+  }
+}

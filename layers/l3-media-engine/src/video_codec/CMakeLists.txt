@@ -1,0 +1,8 @@
+find_path(VPX_INCLUDE_DIR NAMES vpx/vpx_encoder.h REQUIRED)
+find_library(VPX_LIBRARY NAMES vpx REQUIRED)
+add_library(meili_video_codec video_codec.cpp)
+target_include_directories(meili_video_codec PRIVATE "${VPX_INCLUDE_DIR}")
+target_link_libraries(meili_video_codec PUBLIC media_contract PRIVATE "${VPX_LIBRARY}")
+if(BUILD_TESTING)
+  add_subdirectory(../../tests/video_codec "${CMAKE_CURRENT_BINARY_DIR}/tests")
+endif()

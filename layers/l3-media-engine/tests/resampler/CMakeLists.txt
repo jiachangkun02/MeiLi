@@ -1,0 +1,5 @@
+add_executable(resampler_tests resampler_test.cpp)
+target_link_libraries(resampler_tests PRIVATE meili_resampler GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(resampler_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 10)
+add_dependencies(l3_tests resampler_tests)

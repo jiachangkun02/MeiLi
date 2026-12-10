@@ -1,0 +1,14 @@
+{
+  "name": "@meili/native-audio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "protoc --plugin=protoc-gen-googlejs=./node_modules/.bin/protoc-gen-js --proto_path=../proto --googlejs_out=import_style=commonjs,binary:generated capture_control.proto"
+  },
+  "dependencies": {
+    "google-protobuf": "4.0.3"
+  },
+  "devDependencies": {
+    "@protocolbuffers/protoc-gen-js": "4.0.3"
+  }
+}

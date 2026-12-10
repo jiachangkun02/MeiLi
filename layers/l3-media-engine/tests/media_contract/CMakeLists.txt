@@ -1,0 +1,9 @@
+add_executable(media_contract_tests frame_test.cpp)
+target_link_libraries(media_contract_tests PRIVATE media_contract)
+add_test(NAME media_contract_frames COMMAND media_contract_tests)
+
+add_executable(media_error_tests error_test.cpp)
+target_link_libraries(media_error_tests PRIVATE local_ports GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(media_error_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 10)
+add_dependencies(l3_tests media_error_tests)

@@ -1,0 +1,8 @@
+add_executable(audio_codec_tests audio_codec_test.cpp)
+target_include_directories(audio_codec_tests SYSTEM PRIVATE "${MEILI_OPUS_INCLUDE_DIR}")
+target_link_libraries(audio_codec_tests PRIVATE meili_audio_codec "${MEILI_OPUS_LIBRARY}" GTest::gtest_main)
+if(TARGET l3_tests)
+    add_dependencies(l3_tests audio_codec_tests)
+endif()
+include(GoogleTest)
+gtest_discover_tests(audio_codec_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 10)

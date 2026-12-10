@@ -10,6 +10,7 @@ target_compile_features(alsa_capture_fault_tests PRIVATE cxx_std_20)
 target_include_directories(alsa_capture_fault_tests PRIVATE "${CMAKE_CURRENT_LIST_DIR}/../../include")
 target_link_libraries(alsa_capture_fault_tests PRIVATE ALSA::ALSA)
 target_link_options(alsa_capture_fault_tests PRIVATE
+    "LINKER:--wrap=snd_pcm_open"
     "LINKER:--wrap=snd_pcm_readi" "LINKER:--wrap=snd_pcm_set_params" "LINKER:--wrap=snd_pcm_close")
 
 include(GoogleTest)

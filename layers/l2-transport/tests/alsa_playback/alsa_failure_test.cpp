@@ -14,7 +14,7 @@ namespace {
 
 // Only this test executable wraps ALSA calls. Positive transfers still go to
 // ALSA's real null PCM. Record the offsets it accepts, including after EINTR.
-enum class Fault { none, inspect_format, partial_writes, broken_write, no_progress, broken_drain, broken_close };
+enum class Fault { none, inspect_format, partial_writes, broken_write, no_progress, broken_drain, broken_close, queued, delay_error };
 Fault fault = Fault::none;
 int calls = 0;
 std::vector<std::int16_t> accepted;
@@ -37,6 +37,13 @@ extern "C" snd_pcm_sframes_t __real_snd_pcm_writei(snd_pcm_t*, const void*, snd_
 extern "C" int __real_snd_pcm_drain(snd_pcm_t*);
 extern "C" int __real_snd_pcm_drop(snd_pcm_t*);
 extern "C" int __real_snd_pcm_close(snd_pcm_t*);
+extern "C" int __real_snd_pcm_delay(snd_pcm_t*, snd_pcm_sframes_t*);
+
+extern "C" int __wrap_snd_pcm_delay(snd_pcm_t* pcm, snd_pcm_sframes_t* delay) {
+    if (fault == Fault::delay_error) return -EIO;
+    if (fault == Fault::queued) { *delay = 777; return 0; }
+    return __real_snd_pcm_delay(pcm, delay);
+}
 
 extern "C" snd_pcm_sframes_t __wrap_snd_pcm_writei(snd_pcm_t* pcm, const void* ptr, snd_pcm_uframes_t frames) {
     if (fault == Fault::inspect_format) {
@@ -94,6 +101,34 @@ TEST(alsa_playback, unfinished_destructor_drops_then_closes_device) {
         output.write(std::array<std::int16_t, 2>{11, -13});
     }
     EXPECT_EQ(lifecycle, (std::vector{PcmCall::drop, PcmCall::close}));
+}
+
+TEST(alsa_playback, interruption_subtracts_device_latency_and_discards_pending_tail) {
+    fault = Fault::queued;
+    lifecycle.clear();
+    AlsaPlayback output{"null", AlsaPlayback::Mode::nonblocking};
+    std::vector<std::int16_t> frame(960, 3000);
+    std::size_t written = 0;
+    for (int i = 0; i < 8; ++i) written += output.try_write(frame);
+    ASSERT_GT(written, 777u);
+    EXPECT_FALSE(output.try_finish());
+    EXPECT_EQ(output.stop(), written - 777);
+    EXPECT_EQ(output.stop(), written - 777);
+    EXPECT_EQ(lifecycle, (std::vector{PcmCall::drop, PcmCall::close}));
+    fault = Fault::none;
+}
+
+TEST(alsa_playback, a_failed_device_clock_is_reported_and_the_queue_is_dropped) {
+    fault = Fault::queued;
+    lifecycle.clear();
+    AlsaPlayback output{"null", AlsaPlayback::Mode::nonblocking};
+    std::vector<std::int16_t> frame(960, -1100);
+    for (int i = 0; i < 8; ++i) ASSERT_GT(output.try_write(frame), 0u);
+    ASSERT_FALSE(output.try_finish());
+    fault = Fault::delay_error;
+    expect_errno([&] { (void)output.stop(); }, EIO);
+    EXPECT_EQ(lifecycle, (std::vector{PcmCall::drop, PcmCall::close}));
+    fault = Fault::none;
 }
 
 TEST(alsa_playback, close_error_persists_without_releasing_device_twice) {

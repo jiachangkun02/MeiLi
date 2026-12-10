@@ -1,0 +1,12 @@
+add_executable(media_session_tests session_tests.cpp)
+target_link_libraries(media_session_tests PRIVATE media_session)
+foreach(case RANGE 1 9)
+  add_test(NAME media_session_${case} COMMAND media_session_tests ${case})
+  set_tests_properties(media_session_${case} PROPERTIES TIMEOUT 10)
+endforeach()
+
+add_executable(session_logging_tests session_logging_test.cpp)
+target_link_libraries(session_logging_tests PRIVATE media_session local_ports meili_xlog GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(session_logging_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 15)
+add_dependencies(l3_tests session_logging_tests)

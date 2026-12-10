@@ -1,0 +1,22 @@
+{
+  "name": "@meili/conversation-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/vad.test.ts tests/conversation.test.ts",
+    "test:devices": "bash tests/with_virtual_audio.sh node --test tests/virtual_voice.test.ts",
+    "test:openai": "bash tests/with_virtual_audio.sh node --test tests/openai_barge_in_model.test.ts"
+  },
+  "dependencies": {
+    "@echogarden/fvad-wasm": "0.2.0",
+    "@meili/model-interface": "file:../l4-model-interface"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,5 @@
+add_executable(speech_framer_tests speech_framer_test.cpp)
+target_link_libraries(speech_framer_tests PRIVATE meili_speech_framer GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(speech_framer_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 10)
+add_dependencies(l3_tests speech_framer_tests)

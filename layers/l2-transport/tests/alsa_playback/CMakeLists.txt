@@ -8,7 +8,7 @@ target_include_directories(alsa_playback_fault_tests PRIVATE "${CMAKE_CURRENT_LI
 target_link_libraries(alsa_playback_fault_tests PRIVATE ALSA::ALSA)
 target_link_options(alsa_playback_fault_tests PRIVATE
     "LINKER:--wrap=snd_pcm_writei" "LINKER:--wrap=snd_pcm_drain"
-    "LINKER:--wrap=snd_pcm_drop" "LINKER:--wrap=snd_pcm_close")
+    "LINKER:--wrap=snd_pcm_drop" "LINKER:--wrap=snd_pcm_close" "LINKER:--wrap=snd_pcm_delay")
 
 include(GoogleTest)
 foreach(target IN ITEMS alsa_playback_tests alsa_playback_fault_tests)

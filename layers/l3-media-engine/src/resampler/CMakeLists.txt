@@ -1,0 +1,8 @@
+find_path(SOXR_INCLUDE_DIR soxr.h REQUIRED)
+find_library(SOXR_LIBRARY NAMES soxr REQUIRED)
+add_library(meili_resampler audio_resampler.cpp)
+target_include_directories(meili_resampler SYSTEM PRIVATE "${SOXR_INCLUDE_DIR}")
+target_link_libraries(meili_resampler PUBLIC media_contract PRIVATE "${SOXR_LIBRARY}")
+if(BUILD_TESTING)
+  add_subdirectory(../../tests/resampler "${CMAKE_CURRENT_BINARY_DIR}/tests")
+endif()

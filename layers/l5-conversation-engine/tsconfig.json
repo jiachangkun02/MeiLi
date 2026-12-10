@@ -1,0 +1,4 @@
+{
+  "extends": "../l4-model-interface/tsconfig.json",
+  "include": ["src", "tests"]
+}

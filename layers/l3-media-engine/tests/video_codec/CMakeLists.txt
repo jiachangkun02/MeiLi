@@ -1,0 +1,6 @@
+add_executable(video_codec_tests video_codec_test.cpp)
+target_include_directories(video_codec_tests PRIVATE "${VPX_INCLUDE_DIR}")
+target_link_libraries(video_codec_tests PRIVATE meili_video_codec "${VPX_LIBRARY}" GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(video_codec_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 10)
+add_dependencies(l3_tests video_codec_tests)

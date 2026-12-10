@@ -12,10 +12,17 @@ Before offering that kind of hosted or managed service for a fee, obtain a separ
 
 A company may run MeiLi internally under the public license. For example, a call center may use it to run its own appointment-booking agent. Charging for an application that uses MeiLi internally does not by itself trigger the hosting limitation. What matters is whether customers get hosted access to a substantial set of MeiLi's own features.
 
-## Third-party notices in the L1 distribution
+## Third-party notices
 
 | Component | License |
 |---|---|
 | Rigtorp SPSCQueue | [MIT](third_party/rigtorp-spscqueue/LICENSE) |
 | Boost.Pool header subset | [Boost Software License 1.0](third_party/boost-pool/LICENSE_1_0.txt) |
 | GoogleTest | [BSD 3-Clause](third_party/googletest/LICENSE) |
+| Folly (including XLOG) | `LICENSE` in [Folly 5b47ae4](third_party/folly/folly-5b47ae4.tar.gz) |
+| fast_float | `LICENSE-APACHE`, `LICENSE-BOOST` and `LICENSE-MIT` in [fast_float 8.0.0](third_party/folly/fast_float-8.0.0.tar.gz) |
+| fmt | `LICENSE` in [fmt 12.1.0](third_party/folly/fmt-12.1.0.tar.gz) |
+| glog | `COPYING` in [glog 3411d58](third_party/folly/glog-3411d58.tar.gz) |
+| libevent | `LICENSE` in [libevent 4d9b432](third_party/folly/libevent-4d9b432.tar.gz) |
+
+Node packages installed from the lockfiles retain their own licenses and notices.

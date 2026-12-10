@@ -1,0 +1,5 @@
+add_library(meili_speech_framer speech_framer.cpp)
+target_link_libraries(meili_speech_framer PUBLIC meili_resampler)
+if(BUILD_TESTING)
+  add_subdirectory(../../tests/speech_framer "${CMAKE_CURRENT_BINARY_DIR}/tests")
+endif()

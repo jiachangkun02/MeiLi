@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package meili.control.v1;
+
+option optimize_for = LITE_RUNTIME;
+
+// The Node capture handle identifies the stream. PCM travels separately.
+message CaptureRequest {
+  oneof operation {
+    OpenCapture open = 1;
+    CloseCapture close = 2;
+  }
+}
+
+message OpenCapture {
+  string device = 1;
+  uint32 capacity_frames = 2;
+}
+
+message CloseCapture {}
