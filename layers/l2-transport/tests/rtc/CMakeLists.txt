@@ -1,0 +1,6 @@
+add_executable(rtc_tests rtc_test.cpp rtc_negotiation_test.cpp)
+target_link_libraries(rtc_tests PRIVATE meili_rtc GTest::gtest_main LibDataChannel::LibDataChannel)
+target_include_directories(rtc_tests PRIVATE ../../src/rtc)
+include(GoogleTest)
+gtest_discover_tests(rtc_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 30)
+add_dependencies(l2_tests rtc_tests)

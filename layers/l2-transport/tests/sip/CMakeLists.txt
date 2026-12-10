@@ -1,0 +1,5 @@
+add_executable(sip_tests sip_test.cpp challenge_test.cpp)
+target_link_libraries(sip_tests PRIVATE meili_sip GTest::gtest_main)
+add_dependencies(l2_tests sip_tests)
+include(GoogleTest)
+gtest_discover_tests(sip_tests DISCOVERY_MODE PRE_TEST PROPERTIES TIMEOUT 20)

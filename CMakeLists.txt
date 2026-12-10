@@ -17,3 +17,4 @@ target_include_directories(rigtorp_spscqueue SYSTEM INTERFACE
 
 add_subdirectory(third_party/boost-pool)
 add_subdirectory(layers/l1-core-runtime)
+add_subdirectory(layers/l2-transport)
